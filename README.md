@@ -4,7 +4,7 @@ EmberWatch classifies images and video frames as non-fire, smoke or fire. It dem
 
 **Educational prototype.** Use certified smoke alarms. Test with recorded footage and avoid creating flames. The model can miss fires or confuse smoke with fire.
 
-[PowerPoint](EmberWatch.pptx) · [PDF](EmberWatch.pdf) · [Three-minute video](EmberWatch.mp4) · [Training notebook](smokespotter/training/Untitled2.ipynb)
+[Training notebook](smokespotter/training/Untitled2.ipynb)
 
 ![EmberWatch dashboard](smokespotter/deck/idle.png)
 
