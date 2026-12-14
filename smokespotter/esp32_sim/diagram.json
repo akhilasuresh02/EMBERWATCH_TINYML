@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "author": "SmokeSpotter",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "green", "top": -60, "left": 150, "attrs": { "color": "green", "label": "CLEAR" } },
+    { "type": "wokwi-led", "id": "yellow", "top": -60, "left": 210, "attrs": { "color": "yellow", "label": "SMOKE" } },
+    { "type": "wokwi-led", "id": "red", "top": -60, "left": 270, "attrs": { "color": "red", "label": "FIRE" } },
+    { "type": "wokwi-buzzer", "id": "bz", "top": 80, "left": 200, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:25", "green:A", "green", [] ],
+    [ "green:C", "esp:GND.2", "black", [] ],
+    [ "esp:26", "yellow:A", "yellow", [] ],
+    [ "yellow:C", "esp:GND.2", "black", [] ],
+    [ "esp:27", "red:A", "red", [] ],
+    [ "red:C", "esp:GND.2", "black", [] ],
+    [ "esp:14", "bz:2", "purple", [] ],
+    [ "bz:1", "esp:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}

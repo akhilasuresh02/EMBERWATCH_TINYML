@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EmberWatch | Fire &amp; smoke monitor</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:#f4f5ef;color:#16372e;font:16px/1.5 "Segoe UI",sans-serif}
+header{background:#12352e;color:white}
+.wrap{max-width:1220px;padding:0 4%;margin:auto}
+nav,.row,.brand,.actions,.top,.goal{display:flex;align-items:center;gap:12px}
+nav,.row,.top{justify-content:space-between}
+nav{height:76px}.brand{font-size:25px;font-weight:750;letter-spacing:-1px}.brand span{color:#ffaf70}
+button,a{font:inherit;cursor:pointer}button{font-size:14px;font-weight:600;border:1px solid #c8d4cc;color:inherit;padding:11px 15px;border-radius:10px;background:white}
+button:hover{background:#ecf4ed;border-color:#598477}button:disabled{opacity:.55}
+#sound{color:white;background:#ffffff0c;border-color:#ffffff50}
+#sound:hover{background:#ffffff22}
+.top{margin:30px 0 20px}h1,h2,h3,p,ul{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.3px;line-height:1.2}
+h2{font-size:19px;letter-spacing:-.45px}h3{font-size:16px}
+small,.sub,#detail,footer{font-size:14px;color:#52685f}
+#detail{margin-top:6px}
+.tag{display:inline-block;border-radius:30px;background:#e1ebe2;padding:6px 13px;font-size:13px;font-weight:650;white-space:nowrap}
+.FIRE,.SMOKE{padding:20px;border-radius:16px;background:#92221c;color:white}.SMOKE{background:#804509}.FIRE #detail,.SMOKE #detail{color:white}
+#guide{background:#fff4eb;border:1px solid #edbd98;padding:20px 24px;margin-bottom:20px;border-radius:16px;color:#602c19}
+ol{padding-left:20px;margin:8px 0}a{color:inherit;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(305px,1fr);gap:20px;align-items:start}
+.card{background:white;border:1px solid #dce4dc;border-radius:19px;box-shadow:0 4px 12px #16372e05;padding:22px;min-width:0}
+.stage{margin:16px 0;background:#e7f0e7;overflow:hidden;position:relative;border-radius:13px}
+#empty{text-align:center;padding:32px 0 0}#empty h2{font-size:24px;letter-spacing:-.8px}
+#empty p{padding:4px 18px 0}#empty svg{display:block;width:100%;margin-top:4px}
+img{display:block;width:100%;max-height:52vh;object-fit:contain;background:#132e27}
+.actions{flex-wrap:wrap;gap:8px}.actions button{flex:auto}
+#pick{background:#165544;color:white;border-color:#165544}#pick:hover{background:#0c4032}
+#stop{color:#982c20}#hint{margin-top:10px;overflow-wrap:anywhere;font-size:13px}
+#results .row{margin:14px 0 5px;font-size:14px;font-variant-numeric:tabular-nums}
+.bar{background:#edf0eb;border-radius:6px;height:9px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;transition:width .15s;border-radius:6px}
+#mark{position:absolute;top:0;bottom:0;width:2px;background:#193b33}
+.dots{display:flex;gap:5px;margin:13px 0 6px}.dots b{background:#e6eae4;width:21px;height:6px;border-radius:3px}.dots b.on{background:#e7752d}
+hr{border:0;border-top:1px solid #e5e9e3;margin:18px 0}ul{padding:0}li{margin:6px 0}ul li{display:flex;justify-content:space-between;font-size:14px}
+#intro p,.goal p,#device{margin-top:5px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:12px;margin-top:22px}
+.num{border-radius:50%;background:#ecf2ea;font-weight:700;text-align:center;height:34px;line-height:34px}
+.goals{margin-top:24px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:16px}
+.goal{align-items:flex-start}.badge{flex:none;padding:5px 12px;text-align:center;background:#a04c0b;color:white;border-radius:11px;font-size:11px;font-weight:bold}
+.badge b{display:block;font-size:25px;line-height:1.2}.goal:last-child .badge{background:#326745}
+footer{padding:20px 0 32px}
+@media(max-width:850px){.grid,.pair{grid-template-columns:1fr}.card{padding:16px}.top{margin:22px 0 16px}.top .tag{display:none}.brand{font-size:21px;gap:5px}#sound{padding:9px;font-size:12px}nav{height:66px}.actions button{flex:1 1 42%}}
+</style></head>
+<body>
+<header><nav class="wrap"><div class="brand"><svg width="33" height="42" viewBox="0 0 36 44" aria-hidden="true"><path fill="#ff9259" d="M17 1C19 15 1 16 2 29a16 15 0 0032-2c0-7-4-12-7-15 0 5-2 7-4 8C26 12 22 5 17 1Z"/><path fill="#ffedbb" d="M17 22Q18 26 12 31a7 7 0 1013 4Q25 30 17 22"/></svg><div>Ember<span>Watch</span></div></div><button id="sound">Enable sound</button></nav></header>
+<main class="wrap">
+<div class="top" id="banner" role="status"><div><h1 id="word">Fire &amp; smoke monitor</h1><p id="detail">Choose an input to start.</p></div><span class="tag" id="label">Standby</span></div>
+<section id="guide" hidden aria-label="Emergency guidance">
+<h2>If there’s a real fire or smoke nearby</h2>
+<ol>
+<li>Warn others as you leave. Use the nearest safe exit and leave belongings behind.</li>
+<li>Stay low under smoke. If a door feels hot, use another exit. Take the stairs, never the lift.</li>
+<li>Once outside, <strong>call 112 in India</strong> or your local emergency number. Stay outside and tell responders if anyone is missing.</li>
+</ol>
+<p>If trapped, close the door, block gaps with cloth, call for help and signal from a window.</p>
+<small><a href="https://www.india.gov.in/directory/helpline">India emergency numbers</a> · <a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/if-a-fire-starts.html">Red Cross fire guidance</a></small>
+</section>
+<div class="grid"><section class="card">
+<div class="row"><h2>Monitor</h2><button id="stop" hidden>Stop &amp; clear</button></div>
+<div class="stage"><div id="empty"><h2 id="emptyTitle">Ready when you are</h2><p class="sub" id="emptyText">Upload a file, use your camera or try the demo.</p>
+<svg viewBox="0 0 720 220" aria-hidden="true">
+<defs><path id="pine" d="M0 0l-10 23h5l-12 20h8l-15 24h20v12h8V67h20L9 43h8L5 23h5Z"/></defs>
+<circle cx="502" cy="87" r="58" fill="#ffbc78"/>
+<path fill="#c3d9c9" d="M0 113L92 52l84 54 111-77 147 96 158-66 128 47v114H0Z"/>
+<path fill="#90b8a3" d="M0 84l162 64 204-65 84 47 159-43 111 51v82H0Z"/>
+<path fill="#578b76" d="M0 115q211-24 384 51 184-77 336-48v102H0Z"/>
+<g stroke="#214f43" stroke-width="5" fill="none"><path d="M238 165l15-87h36l14 88m-58-50 54 40m-6-40-53 40m7-41h47M230 89h81M270 42V22"/></g>
+<path fill="#214f43" d="M224 60l46-25 46 25h-16v28h-60V60Z"/><path stroke="#ffd995" stroke-width="14" stroke-dasharray="12 6" d="M246 71h48"/>
+<path fill="#295e50" d="M0 153q136-56 366 17t354-19v69H0Z"/>
+<g fill="#194739"><use href="#pine" transform="translate(0 53) scale(1.7)"/><use href="#pine" transform="translate(39 90) scale(1.2)"/><use href="#pine" transform="translate(73 66) scale(1.6)"/><use href="#pine" transform="translate(111 89) scale(1.3)"/><use href="#pine" transform="translate(152 105) scale(1.1)"/><use href="#pine" transform="translate(191 118) scale(1)"/><use href="#pine" transform="translate(341 100) scale(1.4)"/><use href="#pine" transform="translate(388 143) scale(1)"/><use href="#pine" transform="translate(415 128) scale(1)"/><use href="#pine" transform="translate(533 115) scale(1.4)"/><use href="#pine" transform="translate(565 93) scale(1.6)"/><use href="#pine" transform="translate(608 110) scale(1.2)"/><use href="#pine" transform="translate(661 61) scale(1.8)"/><use href="#pine" transform="translate(706 42) scale(2)"/>
+<path d="M0 148Q180 140 320 189T720 130V220H0Z"/></g>
+<path stroke="#31594c" stroke-width="3" fill="none" d="M375 47q10-3 16 6 3-10 14-10m-1-17q7-3 12 4 2-7 10-8"/>
+</svg></div><img id="preview" hidden alt="Selected input"></div>
+<div id="controls" hidden><div class="actions"><button id="pick">Upload image</button><button id="clip">Upload video</button><button id="webcam">Live webcam</button><button id="demo">▷ Demo video</button></div>
+<input hidden id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/bmp"><input hidden id="videoFile" type="file" accept="video/mp4">
+<p id="hint" class="sub" role="status">Images up to 12 MB · MP4 up to 100 MB</p></div></section>
+<aside class="card">
+<div id="intro"><h2>How detection works</h2>
+<div class="step"><div class="num">1</div><div><h3>Choose a source</h3><p class="sub">Start with the demo to see a recorded fire without lighting a flame.</p></div></div><div class="step"><div class="num">2</div><div><h3>Read the prediction</h3><p class="sub">The model scores each frame for non-fire, smoke and fire. Small flames can be missed.</p></div></div><div class="step"><div class="num">3</div><div><h3>Watch for an alert</h3><p class="sub">A photo gets one decision. For video, three of the last five frames must reach the alert threshold.</p></div></div></div>
+<div id="results" hidden><h2>Live prediction</h2><div id="bars"></div><hr>
+<h3>Smoke + fire score</h3><div class="row"><strong id="score"></strong><span id="thr"></span></div>
+<div class="bar"><i id="fill" style="background:#e7752d"></i><span id="mark"></span></div>
+<div class="dots" id="dots"></div><p id="rule" class="sub"></p>
+<hr><h3>Processing</h3><p id="device" class="sub"></p><p id="board" class="sub"></p>
+<hr><h3>Recent alerts</h3><ul id="events"></ul></div></aside></div>
+<section class="card goals"><h2>SDG 13 · Climate Action</h2>
+<p class="sub">EmberWatch uses wildfire examples to teach early warning and climate risk awareness.</p>
+<div class="pair" style="grid-template-columns:1fr">
+<div class="goal"><div class="badge">SDG<b>13</b></div><div><h3><a href="https://sdgs.un.org/goals/goal13">Climate Action</a></h3><p class="sub">Target 13.3 promotes climate education and early warning. Wildfire footage can help illustrate how visual warnings work and where they can fail.</p></div></div></div></section>
+<footer>Educational prototype · Use certified smoke alarms. If you see or smell smoke, act immediately without waiting for a prediction.</footer>
+</main>
+<script>
+const names=["Non-fire","Smoke","Fire"],colours=["#4cbb85","#e8920c","#ef4b40"],$=id=>document.getElementById(id);
+$("bars").innerHTML=names.map((n,i)=>`<div class="row"><span>${n}</span><span id="v${i}">0%</span></div><div class="bar"><i id="b${i}" style="background:${colours[i]}"></i></div>`).join("");
+let audio=null,last=0;
+$("sound").onclick=()=>{if(audio){audio.close();audio=null}else audio=new AudioContext();$("sound").textContent=audio?"Mute sound":"Enable sound"};
+function beep(f){const o=audio.createOscillator(),g=audio.createGain();g.gain.value=.15;o.frequency.value=f;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.3)}
+async function choose(mode,file){
+ const buttons=document.querySelectorAll("#controls button");
+ buttons.forEach(b=>b.disabled=true);
+ $("hint").textContent="Loading input…";
+ try {
+  const response=await fetch("/"+mode,{method:"POST",headers:{"X-SmokeSpotter":"1"},body:file||null});
+  if(!response.ok)throw Error(response.status===413?"Limit: 12 MB / 24 MP for images, 100 MB for videos.":"Choose a valid JPEG, PNG, WebP, BMP or MP4.");
+  $("hint").textContent=file?file.name:mode==="stop"?"Choose another input.":mode==="webcam"?"Camera selected.":"Playing the demo on repeat.";
+ }catch(e){$("hint").textContent=e.message}
+ finally{buttons.forEach(b=>b.disabled=false)}
+}
+for(const [id,mode] of [["pick","image"],["clip","video"]]){
+ const input=$(mode+"File");
+ $(id).onclick=()=>input.click();
+ input.onchange=()=>{if(input.files.length)choose(mode,input.files[0]);input.value=""};
+}
+for(const mode of ["webcam","demo","stop"])$(mode).onclick=()=>choose(mode);
+async function tick(){
+ try{const s=await(await fetch("/status",{cache:"no-store"})).json();
+  $("controls").hidden=!s.controls;
+
+  $("results").hidden=!s.preview;
+  $("label").textContent=s.label||"Standby";
+  $("stop").hidden=!s.controls||s.mode==="idle";
+  $("intro").hidden=s.preview;
+  $("empty").hidden=s.preview;
+  $("emptyTitle").textContent=s.state==="NO SIGNAL"?"Input unavailable":s.mode==="idle"?"Ready when you are":"Loading input…";
+  $("emptyText").textContent=s.state==="NO SIGNAL"?"Try a different source or reconnect your camera.":"Upload a file, use your camera or try the demo.";
+  const img=$("preview");
+  if(!s.preview){img.hidden=true;img.removeAttribute("src")}
+  else if(img.getAttribute("src")!=="/video?v="+s.version){
+    img.hidden=false;
+    img.src="/video?v="+s.version;
+  }
+  const board=s.board;
+  $("board").textContent=!s.esp32?"":"ESP32 (Wokwi) · "+(!board?"Processing…":board.error?"Waiting for simulator":board.state+" · "+board.seconds+" s including transfer");
+  $("dots").style.display=s.mode==="image"?"none":"flex";
+  $("rule").textContent=s.mode==="image"?"Single image · one prediction":"Alarm needs 3 of the last 5 frames";
+  const alertState=["FIRE","SMOKE"].includes(s.state);
+  $("guide").hidden=!alertState;
+  $("banner").className=s.state;
+  $("word").textContent=({READY:"Fire & smoke monitor",FIRE:"Possible fire detected",SMOKE:"Possible smoke detected",CLEAR:"Below alert threshold","NO SIGNAL":"No signal",PROCESSING:"Analysing input…"})[s.state]||s.state;
+  $("detail").textContent=s.message||(alertState?"Prediction from the selected input. If you see smoke or fire around you, act immediately.":"A low score cannot rule out danger.");
+  s.p.forEach((v,i)=>{$("v"+i).textContent=(v*100).toFixed(2)+"%";$("b"+i).style.width=v*100+"%"});
+  const score=s.p[1]+s.p[2];$("score").textContent=Math.round(score*100)+"%";$("fill").style.width=Math.min(score,1)*100+"%";
+  $("thr").textContent="alarm line "+Math.round(s.threshold*100)+"%";$("mark").style.left=s.threshold*100+"%";
+  $("dots").innerHTML=[0,1,2,3,4].map(i=>`<b class="${s.hits[i]?"on":""}"></b>`).join("");
+  $("events").innerHTML=s.events.length?s.events.map(e=>`<li><span>${e.time}</span><b>${e.state}</b><span>${Math.round(e.score*100)}%</span></li>`).join(""):"<li>None yet</li>";
+  $("device").textContent=s.device+" · inference "+s.ms.toFixed(1)+" ms";
+  if(audio&&(s.state=="FIRE"||s.state=="SMOKE")&&Date.now()-last>1200){last=Date.now();beep(s.state=="FIRE"?1500:900)}
+ }catch(e){$("banner").className="";$("word").textContent="DISCONNECTED";$("detail").textContent="The dashboard program has stopped."}
+ setTimeout(tick,125)}
+tick();
+
+</script></body></html>

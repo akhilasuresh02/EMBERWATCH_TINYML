@@ -1,0 +1,6 @@
+numpy
+pillow
+opencv-python
+matplotlib
+pyserial
+ai-edge-litert
